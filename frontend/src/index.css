@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --ink:#1a1a1a; --paper:#f3f3f1; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { @apply bg-paper text-ink font-sans antialiased; margin: 0; word-break: normal; }
+h1,h2,h3,h4 { @apply font-display tracking-tight; word-break: normal; }
+.wrap { @apply mx-auto w-full max-w-[1180px] px-5 md:px-8; }
+.btn { @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold border border-ink transition-colors duration-200 cursor-pointer; }
+.btn-dark { @apply bg-ink text-paper hover:bg-white hover:text-ink; }
+.btn-line { @apply bg-transparent text-ink hover:bg-ink hover:text-paper; }
+.ph { @apply bg-stone border border-line flex items-center justify-center text-center text-xs font-semibold text-mute p-4; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Arabic typography & RTL refinements */
+[dir="rtl"] {
+  font-family: 'Alexandria', 'Inter', system-ui, -apple-system, sans-serif;
+}
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] .font-display {
+  font-family: 'Alexandria', 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: normal !important;
+}
+[dir="rtl"] .tracking-\[0\.2em\],
+[dir="rtl"] .tracking-tight,
+[dir="rtl"] .tracking-wider {
+  letter-spacing: 0 !important;
+}
