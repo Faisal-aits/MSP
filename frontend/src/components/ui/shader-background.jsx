@@ -7,7 +7,7 @@ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h
 void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*vec2(r.x/r.y,1.);
 float a=n(q*1.6+vec2(t*.04,t*.02)),b=n(q*2.4-vec2(t*.03,0.)+a);
 float g=smoothstep(.15,.9,1.-length((uv-vec2(.72,.78+.04*sin(t*.2)))*vec2(1.,.9)))*(.55+.45*b);
-gl_FragColor=vec4(mix(vec3(.953,.953,.945),vec3(1.,.93,.78),g*.85)-.02*b,1.);}`
+gl_FragColor=vec4(mix(vec3(.067,.075,.063),vec3(.18,.15,.10),g*.75)-.015*b,1.);}`
 export default function ShaderBackground() {
   const ref = useRef(null)
   useEffect(() => {
@@ -25,5 +25,5 @@ export default function ShaderBackground() {
     draw()
     return () => { cancelAnimationFrame(raf); removeEventListener('resize', size) }
   }, [])
-  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-0 h-full w-full bg-paper" />
+  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-0 h-full w-full bg-[#111310]" />
 }

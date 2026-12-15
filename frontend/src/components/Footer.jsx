@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom'
-import { MessageCircle, Linkedin } from 'lucide-react'
+import { FileText, MessageCircle, Linkedin } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { LangToggle } from './Navbar'
 
 const Col = ({ t, items }) => (
   <div>
-    <h4 className="mb-4 text-xs font-semibold tracking-wider text-paper">{t}</h4>
-    <ul className="space-y-2.5 text-sm text-paper/70">
+    <h4 className="mb-4 text-xs font-semibold tracking-wider text-[#c6a77a]">{t}</h4>
+    <ul className="space-y-2.5 text-sm text-[#b9bdb3]">
       {items.map(([l, to]) => (
         <li key={l}>
-          <Link className="hover:text-paper" to={to}>{l}</Link>
+          <Link className="transition-colors hover:text-[#c6a77a]" to={to}>{l}</Link>
         </li>
       ))}
     </ul>
@@ -31,34 +31,35 @@ export default function Footer() {
 
   return (
     <footer className="relative z-10">
-      <div className="bg-[#222] text-paper">
+      <div className="border-t border-[#373c33] bg-[#1b1f19] text-[#f2f0e9]">
         <div className="wrap flex flex-col justify-between gap-6 py-10 md:flex-row md:items-center">
           <div>
-            <p className="text-xs text-paper/60">{t('footerPlanning')}</p>
-            <h3 className="text-2xl md:text-3xl">{t('footerDiscuss')}</h3>
+            <p className="text-xs font-medium tracking-wider text-[#c6a77a]">{t('footerPlanning')}</p>
+            <h3 className="mt-1 text-2xl text-[#f2f0e9] md:text-3xl">{t('footerDiscuss')}</h3>
           </div>
-          <div className="flex gap-3">
-            <Link to="/contact" className="btn border-paper bg-paper text-ink hover:bg-transparent hover:text-paper">
+          <div className="flex flex-wrap gap-3">
+            <Link to="/contact" className="btn btn-dark">
+              <FileText size={16} />
               {t('requestQuote')}
             </Link>
-            <a href={c.contact.wa} className="btn border-paper/60 text-paper hover:bg-paper hover:text-ink">
+            <a href={c.contact.wa} className="btn btn-whatsapp">
               <MessageCircle size={16} />
               {t('footerWhatsapp')}
             </a>
           </div>
         </div>
       </div>
-      <div className="bg-[#141414] text-paper">
+      <div className="border-t border-[#292d26] bg-[#0b0d0a] text-[#f2f0e9]">
         <div className="wrap py-14">
           <div className="grid gap-10 lg:grid-cols-[1.3fr_2.7fr]">
             <div>
-              <div className="font-display text-xl font-semibold tracking-[0.2em]">MSP</div>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper/70">
+              <div className="font-display text-xl font-bold tracking-[0.2em] text-[#c6a77a]">MSP</div>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#969b90]">
                 {t('footerAbout')}
               </p>
               <div className="mt-5 flex items-center gap-3">
-                <LangToggle dark />
-                <a aria-label="LinkedIn" href="#" className="border border-paper/30 p-2">
+                <LangToggle />
+                <a aria-label="LinkedIn" href="#" className="border border-[#373c33] p-2 text-[#b9bdb3] transition-colors hover:border-[#c6a77a] hover:text-[#c6a77a]">
                   <Linkedin size={16} />
                 </a>
               </div>
@@ -68,36 +69,36 @@ export default function Footer() {
               <Col t={t('colServices')} items={serviceItems} />
               <Col t={t('colCompany')} items={companyItems} />
               <div>
-                <h4 className="mb-4 text-xs font-semibold tracking-wider text-paper">{t('colContact')}</h4>
-                <ul className="space-y-2.5 text-sm text-paper/70">
+                <h4 className="mb-4 text-xs font-semibold tracking-wider text-[#c6a77a]">{t('colContact')}</h4>
+                <ul className="space-y-2.5 text-sm text-[#b9bdb3]">
                   <li dir="ltr" className={isAr ? 'text-right' : ''}>{c.contact.phone}</li>
-                  <li><a href={c.contact.wa} className="hover:text-paper">{isAr ? 'واتساب' : 'WhatsApp'}</a></li>
-                  <li><a href={'mailto:' + c.contact.email} className="hover:text-paper">{c.contact.email}</a></li>
+                  <li><a href={c.contact.wa} className="transition-colors hover:text-[#c6a77a]">{isAr ? 'واتساب' : 'WhatsApp'}</a></li>
+                  <li><a href={'mailto:' + c.contact.email} className="transition-colors hover:text-[#c6a77a]">{c.contact.email}</a></li>
                   <li>{c.contact.hours}</li>
                 </ul>
               </div>
             </div>
           </div>
-          <div className="mt-10 grid gap-6 border-t border-white/10 pt-8 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 border-t border-[#292d26] pt-8 md:grid-cols-3">
             {c.offices.map(([city, addr]) => (
               <div key={city}>
-                <div className="font-display font-semibold">{city}</div>
-                <div className="mt-1 text-sm text-paper/70">{addr}</div>
+                <div className="font-display font-semibold text-[#f2f0e9]">{city}</div>
+                <div className="mt-1 text-sm text-[#969b90]">{addr}</div>
               </div>
             ))}
           </div>
-          <div className="mt-8 border-t border-white/10 pt-6 text-sm text-paper/70">
-            <span className={`font-semibold text-paper ${isAr ? 'ml-4' : 'mr-4'}`}>{t('footerSectorsLabel')}</span>
+          <div className="mt-8 border-t border-[#292d26] pt-6 text-sm text-[#969b90]">
+            <span className={`font-semibold text-[#f2f0e9] ${isAr ? 'ml-4' : 'mr-4'}`}>{t('footerSectorsLabel')}</span>
             {c.sectors.map(s => (
               <span key={s[0]} className={`inline-block ${isAr ? 'ml-5' : 'mr-5'}`}>{s[0]}</span>
             ))}
           </div>
-          <div className="mt-6 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-xs text-paper/60 md:flex-row">
+          <div className="mt-6 flex flex-col justify-between gap-3 border-t border-[#292d26] pt-6 text-xs text-[#73796e] md:flex-row">
             <span>{t('footerCopyright')}</span>
             <span className="flex gap-5 underline">
-              <Link to="/privacy">{t('privacyPolicy')}</Link>
-              <Link to="/terms">{t('termsOfUse')}</Link>
-              <Link to="/sitemap">{t('sitemap')}</Link>
+              <Link className="hover:text-[#c6a77a]" to="/privacy">{t('privacyPolicy')}</Link>
+              <Link className="hover:text-[#c6a77a]" to="/terms">{t('termsOfUse')}</Link>
+              <Link className="hover:text-[#c6a77a]" to="/sitemap">{t('sitemap')}</Link>
             </span>
           </div>
         </div>

@@ -9,17 +9,17 @@ function Card({ p }) {
 
   return (
     <article ref={ref} className="mb-4 md:mb-10">
-      <div className="relative h-[80vh] overflow-hidden rounded-2xl bg-stone md:h-[100dvh]">
+      <div className="relative h-[80vh] overflow-hidden rounded-2xl border border-[#373c33] bg-[#22261f] md:h-[100dvh]">
         <motion.div
           style={{ y }}
-          className="absolute inset-x-0 -top-[15%] flex h-[130%] transform-gpu items-center justify-center bg-gradient-to-b from-stone to-[#d7d3c8] text-xs font-semibold text-mute will-change-transform"
+          className="absolute inset-x-0 -top-[15%] flex h-[130%] transform-gpu items-center justify-center bg-gradient-to-b from-[#22261f] to-[#1a1d18] text-xs font-semibold text-[#a5a99e] will-change-transform"
         >
           {p.label}
         </motion.div>
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-6 text-paper md:p-10">
-          <p className="text-xs opacity-80">{p.sector}</p>
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b0d0a]/90 via-[#111310]/50 to-transparent p-6 text-[#f2f0e9] md:p-10">
+          <p className="text-xs font-medium tracking-wider text-[#c6a77a]">{p.sector}</p>
           <h3 className="text-3xl md:text-5xl">{p.name}</h3>
-          <p className="mt-1 text-sm opacity-80">{p.meta}</p>
+          <p className="mt-1 text-sm text-[#d3d5cd]">{p.meta}</p>
         </div>
       </div>
     </article>

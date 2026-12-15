@@ -1,9 +1,16 @@
 import { useState } from 'react'
+import { Building2, Home, Hotel, Landmark, LayoutGrid, MessageSquare } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageHead } from './_parts'
 import { useLanguage } from '../context/LanguageContext'
 
-const filterKeys = ['filterAll', 'filterHospitality', 'filterResidential', 'filterCommercial', 'filterDevelopments']
+const filters = [
+  ['filterAll', LayoutGrid],
+  ['filterHospitality', Hotel],
+  ['filterResidential', Home],
+  ['filterCommercial', Building2],
+  ['filterDevelopments', Landmark],
+]
 
 export default function Ideas() {
   const { c, t, isAr } = useLanguage()
@@ -28,24 +35,24 @@ export default function Ideas() {
       />
       <section className="py-16">
         <div className="wrap">
-          <div className="grid border border-line bg-white md:grid-cols-[1.2fr_1fr]">
-            <div className="ph min-h-[300px] whitespace-pre-line">
+          <div className="grid border border-[#373c33] bg-[#1a1d18] md:grid-cols-[1.2fr_1fr]">
+            <div className="ph min-h-[300px] border-0 whitespace-pre-line">
               {t('featuredPhotoPh')}
             </div>
             <div className="p-8">
-              <p className="text-xs text-mute">{t('featuredBadge')}</p>
-              <h2 className="mt-2 text-3xl">{t('featuredName')}</h2>
-              <p className="mt-3 text-sm text-mute">{t('featuredDesc')}</p>
+              <p className="text-xs uppercase tracking-wider text-[#c6a77a]">{t('featuredBadge')}</p>
+              <h2 className="mt-2 text-3xl text-[#f2f0e9]">{t('featuredName')}</h2>
+              <p className="mt-3 text-sm text-[#a5a99e]">{t('featuredDesc')}</p>
               <dl className="mt-5 grid grid-cols-[80px_1fr] gap-2 text-sm">
                 {featuredMeta.map(([k, v]) => [
-                  <dt key={k} className="text-mute">{k}</dt>,
-                  <dd key={k + 'v'}>{v}</dd>
+                  <dt key={k} className="text-[#a5a99e]">{k}</dt>,
+                  <dd key={k + 'v'} className="text-[#f2f0e9]">{v}</dd>
                 ])}
               </dl>
             </div>
           </div>
           <div className="mt-10 flex flex-wrap gap-2" role="tablist">
-            {filterKeys.map(k => (
+            {filters.map(([k, Icon]) => (
               <button
                 key={k}
                 role="tab"
@@ -53,6 +60,7 @@ export default function Ideas() {
                 onClick={() => setActiveKey(k)}
                 className={`btn !py-2 ${activeKey === k ? 'btn-dark' : 'btn-line'}`}
               >
+                <Icon size={14} />
                 {t(k)}
               </button>
             ))}
@@ -61,26 +69,29 @@ export default function Ideas() {
             {items.map((p, i) => (
               <div key={i}>
                 <div className="ph aspect-[4/3]">{p.label}</div>
-                <p className="mt-3 text-xs text-mute">{p.sector}</p>
-                <h3 className="text-lg">{p.name}</h3>
-                <p className="text-sm text-mute">{p.meta}</p>
+                <p className="mt-3 text-xs uppercase tracking-wider text-[#c6a77a]">{p.sector}</p>
+                <h3 className="text-lg text-[#f2f0e9]">{p.name}</h3>
+                <p className="text-sm text-[#a5a99e]">{p.meta}</p>
               </div>
             ))}
           </div>
-          <p className="mt-6 text-xs text-mute">{t('projectsDisclaimer')}</p>
+          <p className="mt-6 text-xs text-[#a5a99e]">{t('projectsDisclaimer')}</p>
         </div>
       </section>
-      <section className="bg-stone/50 py-14">
+      <section className="border-t border-[#373c33] bg-[#1a1d18] py-14">
         <div className="wrap">
-          <h2 className="mb-6 text-xs font-semibold text-mute">{t('clientsServedTitle')}</h2>
+          <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-[#c6a77a]">{t('clientsServedTitle')}</h2>
           <div className="grid grid-cols-3 gap-3 md:grid-cols-6">
             {Array.from({ length: 6 }, (_, i) => (
               <div key={i} className="ph h-16">{t('clientLogoPh')}</div>
             ))}
           </div>
-          <div className="mt-10 flex items-center justify-between border-t border-line pt-8">
-            <h2 className="text-2xl">{t('haveProjectTitle')}</h2>
-            <Link to="/contact" className="btn btn-dark">{t('discussProject')}</Link>
+          <div className="mt-10 flex items-center justify-between border-t border-[#373c33] pt-8">
+            <h2 className="text-2xl text-[#f2f0e9]">{t('haveProjectTitle')}</h2>
+            <Link to="/contact" className="btn btn-dark">
+              <MessageSquare size={16} />
+              {t('discussProject')}
+            </Link>
           </div>
         </div>
       </section>

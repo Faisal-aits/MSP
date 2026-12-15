@@ -24,17 +24,17 @@ export default function Contact() {
         <div className="wrap grid items-start gap-8 lg:grid-cols-[1.4fr_1fr]">
           <ContactForm />
           <div className="space-y-4">
-            <div className="bg-stone/60 p-6">
-              <h2 className="mb-4 text-lg font-medium">{t('talkToTeam')}</h2>
+            <div className="border border-[#373c33] border-t-2 border-t-[#c6a77a] bg-[#1a1d18] p-6">
+              <h2 className="mb-4 text-lg font-medium text-[#f2f0e9]">{t('talkToTeam')}</h2>
               {contactDetails.map(([k, v, isDirLtr]) => (
                 <div key={k} className="mb-3">
-                  <div className="text-xs text-mute">{k}</div>
-                  <div className="font-display font-medium" dir={isDirLtr ? 'ltr' : undefined}>
+                  <div className="text-xs uppercase tracking-wider text-[#c6a77a]">{k}</div>
+                  <div className="font-display font-medium text-[#f2f0e9]" dir={isDirLtr ? 'ltr' : undefined}>
                     {v}
                   </div>
                 </div>
               ))}
-              <a href={c.contact.wa} className="btn btn-dark mt-2 w-full">
+              <a href={c.contact.wa} className="btn btn-whatsapp mt-2 w-full">
                 <MessageCircle size={16} />
                 {t('btnChatWa')}
               </a>
@@ -45,15 +45,15 @@ export default function Contact() {
           </div>
         </div>
       </section>
-      <section className="bg-stone/50 py-14">
+      <section className="border-t border-[#373c33] bg-[#1a1d18] py-14">
         <div className="wrap">
-          <h2 className="mb-6 text-xs font-semibold text-mute">{t('ourOffices')}</h2>
+          <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-[#c6a77a]">{t('ourOffices')}</h2>
           <div className="grid gap-4 md:grid-cols-3">
             {c.offices.map(([city, addr]) => (
-              <div key={city} className="bg-white p-5">
-                <h3 className="text-lg">{city}</h3>
-                <p className="text-sm text-mute">{addr}</p>
-                <p className="mt-2 text-xs text-mute">{t('mapLinkToConfirm')}</p>
+              <div key={city} className="border border-[#373c33] bg-[#22261f] p-5">
+                <h3 className="text-lg text-[#f2f0e9]">{city}</h3>
+                <p className="text-sm text-[#a5a99e]">{addr}</p>
+                <p className="mt-2 text-xs text-[#a5a99e]">{t('mapLinkToConfirm')}</p>
               </div>
             ))}
           </div>
