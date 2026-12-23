@@ -1,16 +1,18 @@
-import { Check, MessageSquare } from 'lucide-react'
+import { MessageSquare } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
+import { BrokenCircle, LabelBar } from './BrandMotifs'
 
 export default function Philosophy() {
   const { c, t } = useLanguage()
 
   return (
-    <section className="relative z-10 border-t border-[#373c33] bg-[#1a1d18] py-20 md:py-28">
+    <section className="relative z-10 bg-[#FFFFFF] py-20 md:py-28">
       <div className="wrap grid gap-12 md:grid-cols-2">
         <div>
-          <h2 className="text-4xl text-[#f2f0e9] md:text-5xl">{t('philosophyTitle')}</h2>
-          <p className="mt-5 max-w-md text-[#a5a99e]">{t('philosophySub')}</p>
+          <LabelBar className="mb-3" />
+          <h2 className="text-4xl font-light text-[#000000] md:text-5xl">{t('philosophyTitle')}</h2>
+          <p className="mt-5 max-w-md text-[#555555]">{t('philosophySub')}</p>
           <Link to="/contact" className="btn btn-dark mt-8">
             <MessageSquare size={16} />
             {t('discussProject')}
@@ -18,8 +20,8 @@ export default function Philosophy() {
         </div>
         <ul className="grid gap-6 sm:grid-cols-2">
           {c.why.map(w => (
-            <li key={w} className="flex gap-3 text-sm leading-relaxed text-[#d3d5cd]">
-              <Check size={16} className="mt-0.5 shrink-0 text-[#c6a77a]" />
+            <li key={w} className="flex gap-3 text-sm leading-relaxed text-[#555555]">
+              <BrokenCircle size={18} className="mt-0.5" />
               <span>{w}</span>
             </li>
           ))}

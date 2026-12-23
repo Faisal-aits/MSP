@@ -3,91 +3,124 @@
 @tailwind utilities;
 
 :root {
-  --bg: #111310;
-  --panel: #1a1d18;
-  --panel2: #22261f;
-  --ink: #f2f0e9;
-  --muted: #a5a99e;
-  --line: #373c33;
-  --line-subtle: #292d26;
-  --gold: #c6a77a;
-  --gold-hover: #e0c49a;
-  --ivory: #e8e7df;
-  --obsidian: #0b0d0a;
+  --black: #000000;
+  --white: #FFFFFF;
+  --grey-70: #555555;
+  --grey-30: #BDBDBD;
+  --grey-05: #F2F2F2;
+  --line: #E2E2E2;
+  --lamp-glow: #C9A464;
+  --deep-glow: #9A7A3F;
 }
 
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
+
 body {
-  background-color: var(--bg);
-  color: var(--ink);
-  font-family: 'DM Sans', 'Alexandria', system-ui, sans-serif;
+  background-color: var(--white);
+  color: var(--grey-70);
+  font-family: 'Figtree', 'Cairo', system-ui, sans-serif;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   margin: 0;
   word-break: normal;
 }
-h1,h2,h3,h4 {
-  font-family: 'Manrope', 'Alexandria', system-ui, sans-serif;
+
+h1, h2 {
+  font-family: 'Figtree', 'Cairo', system-ui, sans-serif;
+  font-weight: 300;
+  color: var(--black);
   letter-spacing: -0.025em;
+  word-break: normal;
+}
+
+h3, h4 {
+  font-family: 'Figtree', 'Cairo', system-ui, sans-serif;
+  font-weight: 600;
+  color: var(--black);
+  letter-spacing: -0.015em;
   word-break: normal;
 }
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[1180px] px-5 md:px-8; }
+
   .btn {
     @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold border transition-colors duration-200 cursor-pointer;
   }
+
+  /* Primary solid black button (white text) */
   .btn-dark {
-    background-color: var(--gold);
-    color: #171813;
-    border-color: var(--gold);
+    background-color: var(--black);
+    color: var(--white);
+    border-color: var(--black);
   }
   .btn-dark:hover {
-    background-color: var(--gold-hover);
-    border-color: var(--gold-hover);
-    color: #111310;
+    background-color: var(--white);
+    color: var(--black);
+    border-color: var(--black);
   }
+
+  /* Outline black button on light sections */
   .btn-line {
     background-color: transparent;
-    color: var(--gold);
-    border-color: #77705f;
+    color: var(--black);
+    border-color: var(--black);
   }
   .btn-line:hover {
-    background-color: var(--gold);
-    border-color: var(--gold);
-    color: #111310;
+    background-color: var(--black);
+    color: var(--white);
+    border-color: var(--black);
   }
-  .btn-whatsapp {
-    background-color: #25d366;
-    color: #111310;
-    border-color: #25d366;
+
+  /* Solid white button on dark sections */
+  .btn-white {
+    background-color: var(--white);
+    color: var(--black);
+    border-color: var(--white);
   }
-  .btn-whatsapp:hover {
-    background-color: #20bd5a;
-    border-color: #20bd5a;
-    color: #111310;
+  .btn-white:hover {
+    background-color: transparent;
+    color: var(--white);
+    border-color: var(--white);
   }
+
+  /* Outline white button on dark sections */
+  .btn-line-white {
+    background-color: transparent;
+    color: var(--white);
+    border-color: var(--white);
+  }
+  .btn-line-white:hover {
+    background-color: var(--white);
+    color: var(--black);
+    border-color: var(--white);
+  }
+
   .ph {
-    background-color: var(--panel2);
+    background-color: var(--grey-05);
     border: 1px solid var(--line);
-    color: var(--muted);
+    color: var(--grey-70);
     @apply flex items-center justify-center text-center text-xs font-semibold p-4;
   }
 }
 
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--deep-glow); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
-/* Arabic typography & RTL refinements */
+/* Arabic typography & RTL rules: Cairo Regular 400 (body) & SemiBold 600 (headings, buttons) */
 [dir="rtl"] {
-  font-family: 'Alexandria', 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
 }
 [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] .font-display {
-  font-family: 'Alexandria', 'Manrope', system-ui, sans-serif;
+  font-family: 'Cairo', system-ui, sans-serif;
+  font-weight: 600;
   letter-spacing: normal !important;
 }
-[dir="rtl"] .tracking-\[0\.2em\],
-[dir="rtl"] .tracking-tight,
-[dir="rtl"] .tracking-wider {
+[dir="rtl"] .btn {
+  font-weight: 600;
+}
+[dir="rtl"] [class*="tracking-"]:not([dir="ltr"]) {
   letter-spacing: 0 !important;
 }

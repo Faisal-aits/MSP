@@ -9,17 +9,18 @@ function Card({ p }) {
 
   return (
     <article ref={ref} className="mb-4 md:mb-10">
-      <div className="relative h-[80vh] overflow-hidden rounded-2xl border border-[#373c33] bg-[#22261f] md:h-[100dvh]">
+      <div className="relative h-[80vh] overflow-hidden rounded-2xl border border-[#E2E2E2] bg-[#000000] md:h-[100dvh]">
         <motion.div
           style={{ y }}
-          className="absolute inset-x-0 -top-[15%] flex h-[130%] transform-gpu items-center justify-center bg-gradient-to-b from-[#22261f] to-[#1a1d18] text-xs font-semibold text-[#a5a99e] will-change-transform"
+          className="absolute inset-x-0 -top-[15%] flex h-[130%] transform-gpu items-center justify-center bg-gradient-to-b from-[#1a1a1a] to-[#000000] text-xs font-semibold text-[#BDBDBD] will-change-transform"
         >
           {p.label}
         </motion.div>
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b0d0a]/90 via-[#111310]/50 to-transparent p-6 text-[#f2f0e9] md:p-10">
-          <p className="text-xs font-medium tracking-wider text-[#c6a77a]">{p.sector}</p>
-          <h3 className="text-3xl md:text-5xl">{p.name}</h3>
-          <p className="mt-1 text-sm text-[#d3d5cd]">{p.meta}</p>
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#000000]/90 via-[#000000]/45 to-transparent p-6 text-[#FFFFFF] md:p-10">
+          <span className="mb-2 block h-[2px] w-7 bg-[#C9A464]" aria-hidden="true" />
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#C9A464]">{p.sector}</p>
+          <h3 className="mt-1 text-3xl font-light text-[#FFFFFF] md:text-5xl">{p.name}</h3>
+          <p className="mt-1 text-sm text-[#BDBDBD]">{p.meta}</p>
         </div>
       </div>
     </article>

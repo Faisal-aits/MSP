@@ -6,13 +6,13 @@ import { useLanguage } from '../context/LanguageContext'
 
 const F = ({ label, err, errText, children }) => (
   <label className="block text-sm">
-    <span className="mb-1.5 block text-xs uppercase tracking-wider text-[#65695f]">{label}</span>
+    <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#555555]">{label}</span>
     {children}
     {err && <span className="mt-1 block text-xs text-red-700">{errText || 'Required'}</span>}
   </label>
 )
 
-const inp = 'w-full border-0 border-b border-[#bfc1b7] bg-transparent px-0 py-2.5 text-sm text-[#171914] outline-none transition-colors focus:border-[#8f714c]'
+const inp = 'w-full border border-[#E2E2E2] bg-[#FFFFFF] px-3 py-2.5 text-sm text-[#000000] outline-none transition-colors focus:border-[#9A7A3F]'
 
 export default function Contact() {
   const { t } = useLanguage()
@@ -33,8 +33,8 @@ export default function Contact() {
   }
 
   return (
-    <form onSubmit={handleSubmit(submit)} className="border border-[#c5c6bc] bg-[#e9e8e0] p-6 text-[#171914] md:p-8" noValidate>
-      <h2 className="mb-6 text-2xl text-[#171914]">{t('formTitle')}</h2>
+    <form onSubmit={handleSubmit(submit)} className="border border-[#E2E2E2] bg-[#F2F2F2] p-6 text-[#555555] md:p-8" noValidate>
+      <h2 className="mb-6 text-2xl font-light text-[#000000]">{t('formTitle')}</h2>
       <div className="grid gap-5 sm:grid-cols-2">
         <F label={t('fullName')} err={errors.name} errText={t('requiredErr')}>
           <input className={inp} {...register('name', { required: true })} />
@@ -96,7 +96,7 @@ export default function Contact() {
           {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
           {isSubmitting ? t('btnSending') : t('btnSubmit')}
         </button>
-        <span className="text-xs text-[#65695f]">{t('enquiriesNote')}</span>
+        <span className="text-xs text-[#555555]">{t('enquiriesNote')}</span>
       </div>
       {status === 'sent' && <p role="status" className="mt-4 text-sm text-green-800">{t('formSentSuccess')}</p>}
       {status === 'error' && <p role="alert" className="mt-4 text-sm text-red-700">{t('formSentError')}</p>}

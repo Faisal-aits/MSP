@@ -102,7 +102,7 @@ export default function Preloader({ onDone }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[200] flex items-center justify-center overflow-hidden bg-[#111310] px-5 text-[#f2f0e9]"
+      className="fixed inset-0 z-[200] flex items-center justify-center overflow-hidden bg-[#000000] px-5 text-[#FFFFFF]"
       exit={{ y: '-100%' }}
       transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
     >
@@ -150,14 +150,14 @@ export default function Preloader({ onDone }) {
           initial={{ scaleX: 0 }}
           animate={{ scaleX: reduceMotion || collapsed ? 1 : 0.35 }}
           transition={{ duration: 1.1, ease: CLOSE_EASE }}
-          className="mx-auto mt-5 h-px w-40 origin-center bg-[#c6a77a]"
+          className="mx-auto mt-5 h-[2px] w-16 origin-center bg-[#C9A464]"
         />
 
         <motion.p
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: reduceMotion || collapsed ? 1 : 0, y: reduceMotion || collapsed ? 0 : 6 }}
           transition={{ duration: 0.45, delay: collapsed ? 0.75 : 0, ease: 'easeOut' }}
-          className="mt-4 text-xs tracking-wider text-[#a5a99e]"
+          className="mt-4 text-xs tracking-wider text-[#BDBDBD]"
         >
           {t('preloaderSubtitle')}
         </motion.p>
