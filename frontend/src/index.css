@@ -109,8 +109,16 @@ h3, h4 {
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
 /* Arabic typography & RTL rules: Cairo Regular 400 (body) & SemiBold 600 (headings, buttons) */
-[dir="rtl"] {
+[dir="rtl"],
+[dir="rtl"] body,
+[dir="rtl"] .font-sans,
+[dir="rtl"] button,
+[dir="rtl"] input,
+[dir="rtl"] select,
+[dir="rtl"] textarea {
   font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+}
+[dir="rtl"] body {
   font-weight: 400;
 }
 [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] .font-display {
@@ -119,6 +127,7 @@ h3, h4 {
   letter-spacing: normal !important;
 }
 [dir="rtl"] .btn {
+  font-family: 'Cairo', system-ui, sans-serif;
   font-weight: 600;
 }
 [dir="rtl"] [class*="tracking-"]:not([dir="ltr"]) {
